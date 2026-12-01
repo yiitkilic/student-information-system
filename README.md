@@ -6,23 +6,24 @@ An individual System Programming term project: a C++ command-line Student Inform
 
 The C++17 application includes PostgreSQL CRUD operations through libpqxx 7.10.7, input validation, transaction usage, and timestamped logging. Unit tests cover input validation. PostgreSQL integration tests exercise insert, read, update, delete, duplicate-record handling, and explicit rollback against a disposable test service in GitHub Actions.
 
-## Planned capabilities
+The Docker smoke test starts the two-container system twice, checks the CLI CRUD commands, verifies that the database volume persists after stop.sh, and confirms reset.sh removes the volume.
+
+## Features
 
 - Add, list, update, and delete student records.
-- PostgreSQL access through **libpqxx 7.10.7** with transaction management.
-- Input validation, error handling, and operation logging.
-- Unit and PostgreSQL integration tests.
+- PostgreSQL access through libpqxx 7.10.7 with transaction management.
+- Input validation, meaningful error handling, and timestamped operation logging.
+- Unit tests and PostgreSQL integration tests.
 - Two Docker containers: the application and the official PostgreSQL image.
-- Bash orchestration scripts; **Docker Compose is not used**.
-- GitHub Actions build, test, and ShellCheck workflow.
-- Public application image on Docker Hub.
+- Bash orchestration; Docker Compose is not used.
+- GitHub Actions build, test, ShellCheck, and Docker lifecycle checks.
 
 ## Repository layout
 
 - include/: C++ public headers
 - src/: C++ implementation
-- tests/: unit and integration tests
-- scripts/: Docker lifecycle and publishing scripts
+- tests/: unit, integration, and Docker smoke tests
+- scripts/: Docker lifecycle, libpqxx installation, and publishing scripts
 - .github/workflows/: GitHub Actions
 - CMakeLists.txt, Dockerfile, .env.example, README.md, INSTALL.md, MANUAL.md
 
@@ -30,12 +31,19 @@ The C++17 application includes PostgreSQL CRUD operations through libpqxx 7.10.7
 
 1. Follow INSTALL.md.
 2. Copy .env.example to .env and set a strong POSTGRES_PASSWORD.
-3. Start the containers with ./scripts/start.sh.
-4. Run ./sis --help to see the CLI usage.
+3. Start the system with ./scripts/start.sh.
+4. Use ./sis --help to display CLI usage.
 
-See MANUAL.md for command examples and lifecycle operations.
+See MANUAL.md for CRUD examples and container lifecycle operations.
 
 ## Build and test locally
+
+Install the pinned library first:
+
+    ./scripts/install-libpqxx.sh
+    pkg-config --modversion libpqxx
+
+The installed version must be 7.10.7.
 
 Unit tests:
 
@@ -49,16 +57,24 @@ PostgreSQL integration tests require a disposable database and TEST_DATABASE_URL
     cmake --build build --parallel
     TEST_DATABASE_URL="host=127.0.0.1 port=5432 dbname=sis_test user=sis_test password=sis_test_password" ctest --test-dir build --output-on-failure
 
+Check all shell scripts:
+
+    shellcheck scripts/*.sh tests/*.sh sis
+
+Run the complete Docker lifecycle smoke test (Docker daemon must be running):
+
+    bash tests/docker_smoke.sh
+
 ## Docker Hub
 
-The final public application image URL will be added here after the Docker Hub repository is created and the final image is published. The configured name format is <dockerhub-username>/sis-project-app.
+The final public application image URL will be added here after the Docker Hub repository is created and the final image is published. Required image naming format: [school-username]/sis-project-app with v1.0 and latest tags.
 
 ## Security
 
 - Never commit .env, database passwords, access tokens, or other credentials.
 - .env.example contains placeholders only.
-- The database is connected to the application over a private user-defined Docker bridge network.
-- scripts/stop.sh preserves the named database volume; scripts/reset.sh deletes it.
+- The application and PostgreSQL containers communicate over a private user-defined Docker bridge network.
+- stop.sh preserves the named database volume; reset.sh deletes it.
 
 ## Academic integrity
 
