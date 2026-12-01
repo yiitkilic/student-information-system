@@ -46,6 +46,7 @@ fi
 echo "Waiting for PostgreSQL readiness..."
 ready=false
 for attempt in {1..30}; do
+    echo "Waiting for PostgreSQL (${attempt}/30)..."
     if docker exec "${DB_CONTAINER}" pg_isready -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" >/dev/null 2>&1; then
         ready=true
         break
