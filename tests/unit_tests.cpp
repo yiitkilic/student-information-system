@@ -5,8 +5,10 @@
 
 namespace {
 int failures = 0;
+int total = 0;
 
 void expect(bool condition, const std::string& description) {
+    ++total;
     if (condition) {
         std::cout << "[PASS] " << description << '\n';
     } else {
@@ -22,13 +24,15 @@ int main() {
     expect(!validator::is_positive_id(-5), "negative ID is rejected");
     expect(validator::is_non_empty("Computer Engineering"), "non-empty text is accepted");
     expect(!validator::is_non_empty("   "), "whitespace-only text is rejected");
+    expect(!validator::is_non_empty(""), "empty text is rejected");
     expect(validator::is_valid_email("student@example.edu"), "valid email is accepted");
-    expect(!validator::is_valid_email("not-an-email"), "invalid email is rejected");
+    expect(validator::is_valid_email("first.last+sis@dept.example.edu"),
+           "email with plus tag and subdomain is accepted");
+    expect(!validator::is_valid_email("not-an-email"), "malformed email is rejected");
+    expect(!validator::is_valid_email("student@"), "email without a domain is rejected");
+    expect(!validator::is_valid_email("@example.edu"), "email without a local part is rejected");
+    expect(!validator::is_valid_email("student@example"), "email without a top-level domain is rejected");
 
-    if (failures != 0) {
-        std::cerr << failures << " test(s) failed.\n";
-        return 1;
-    }
-    std::cout << "All unit tests passed.\n";
-    return 0;
+    std::cout << total - failures << "/" << total << " tests passed.\n";
+    return failures == 0 ? 0 : 1;
 }
