@@ -115,9 +115,13 @@ int main(int argc, char* argv[]) {
                             required(options, "surname"), required(options, "dept"),
                             required(options, "email")};
             validate_student(student);
-            database.add_student(student);
-            logger::info("Added student ID " + std::to_string(student.id));
-            std::cout << "Student added successfully.\n";
+            if (database.add_student(student)) {
+                logger::info("Added student ID " + std::to_string(student.id));
+                std::cout << "Student added successfully.\n";
+            } else {
+                logger::info("Student was not added because its ID or email already exists.");
+                std::cout << "A student with this ID or email already exists.\n";
+            }
         } else if (command == "list") {
             const auto students = database.list_students();
             print_students(students);
@@ -144,7 +148,7 @@ int main(int argc, char* argv[]) {
                 logger::info("Updated student ID " + std::to_string(update.id));
                 std::cout << "Student updated successfully.\n";
             } else {
-                std::cout << "Student not found.\n";
+                std::cout << "Student not found or email is already in use.\n";
             }
         } else if (command == "delete") {
             const int id = parse_id(required(options, "id"));

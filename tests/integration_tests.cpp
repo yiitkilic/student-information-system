@@ -46,29 +46,33 @@ int main() {
         database.initialize_schema();
 
         constexpr int student_id = 190001;
-        constexpr int duplicate_email_id = 190002;
+        constexpr int second_student_id = 190002;
+        constexpr int rollback_student_id = 190003;
         database.delete_student(student_id);
-        database.delete_student(duplicate_email_id);
+        database.delete_student(second_student_id);
+        database.delete_student(rollback_student_id);
 
         const Student student{
             student_id, "Ada", "Lovelace", "CSE", "ada.lovelace@example.edu"
         };
-        database.add_student(student);
+        expect(database.add_student(student), "new student can be inserted");
         expect(contains_student(database.list_students(), student_id,
                                 "ada.lovelace@example.edu"),
                "inserted student can be read back");
 
-        bool duplicate_id_rejected = false;
-        try {
-            database.add_student(Student{
-                student_id, "Duplicate", "Identifier", "CSE", "other@example.edu"
-            });
-        } catch (const pqxx::unique_violation&) {
-            duplicate_id_rejected = true;
-        }
-        expect(duplicate_id_rejected, "duplicate student ID is rejected");
+        expect(!database.add_student(Student{
+                   student_id, "Duplicate", "Identifier", "CSE", "other@example.edu"}),
+               "duplicate student ID is rejected without aborting the process");
         expect(count_student_id(database.list_students(), student_id) == 1,
-               "failed insert leaves the original row unchanged");
+               "duplicate ID attempt leaves the original row unchanged");
+
+        const Student second_student{
+            second_student_id, "Grace", "Hopper", "CSE", "grace.hopper@example.edu"
+        };
+        expect(database.add_student(second_student), "second student can be inserted");
+        expect(!database.add_student(Student{
+                   190004, "Another", "Student", "CSE", "grace.hopper@example.edu"}),
+               "duplicate email is rejected without aborting the process");
 
         StudentUpdate update;
         update.id = student_id;
@@ -79,15 +83,14 @@ int main() {
                                 "ada.updated@example.edu"),
                "updated fields are persisted");
 
-        bool duplicate_email_rejected = false;
-        try {
-            database.add_student(Student{
-                duplicate_email_id, "Grace", "Hopper", "CSE", "ada.updated@example.edu"
-            });
-        } catch (const pqxx::unique_violation&) {
-            duplicate_email_rejected = true;
-        }
-        expect(duplicate_email_rejected, "duplicate email is rejected");
+        StudentUpdate conflicting_update;
+        conflicting_update.id = student_id;
+        conflicting_update.email = "grace.hopper@example.edu";
+        expect(!database.update_student(conflicting_update),
+               "update to another student's email is rejected");
+        expect(contains_student(database.list_students(), student_id,
+                                "ada.updated@example.edu"),
+               "rejected email update leaves the original value unchanged");
 
         StudentUpdate missing_update;
         missing_update.id = 199999;
@@ -95,13 +98,28 @@ int main() {
         expect(!database.update_student(missing_update),
                "updating a missing student returns false");
 
+        {
+            pqxx::connection rollback_connection(connection_string);
+            pqxx::work transaction(rollback_connection);
+            transaction.exec_params(
+                "INSERT INTO students (id, name, surname, department, email) "
+                "VALUES ($1, $2, $3, $4, $5)",
+                rollback_student_id, "Rolled", "Back", "CSE", "rollback@example.edu");
+            transaction.abort();
+        }
+        expect(!contains_student(database.list_students(), rollback_student_id),
+               "explicit transaction rollback removes an uncommitted insert");
+
         expect(database.delete_student(student_id), "existing student can be deleted");
         expect(!contains_student(database.list_students(), student_id),
                "deleted student is no longer returned");
         expect(!database.delete_student(student_id),
                "deleting a missing student returns false");
 
-        database.delete_student(duplicate_email_id);
+        expect(database.delete_student(second_student_id),
+               "cleanup removes the second test student");
+        expect(!contains_student(database.list_students(), second_student_id),
+               "cleanup leaves no second test student behind");
     } catch (const std::exception& error) {
         std::cerr << "Integration test error: " << error.what() << '\n';
         return 1;

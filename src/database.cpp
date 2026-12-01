@@ -16,12 +16,14 @@ void Database::initialize_schema() {
     transaction.commit();
 }
 
-void Database::add_student(const Student& student) {
+bool Database::add_student(const Student& student) {
     pqxx::work transaction(connection_);
-    transaction.exec_params(
-        "INSERT INTO students (id, name, surname, department, email) VALUES ($1, $2, $3, $4, $5)",
+    const auto result = transaction.exec_params(
+        "INSERT INTO students (id, name, surname, department, email) "
+        "VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING",
         student.id, student.name, student.surname, student.department, student.email);
     transaction.commit();
+    return result.affected_rows() > 0;
 }
 
 std::vector<Student> Database::list_students() {
@@ -46,7 +48,8 @@ bool Database::update_student(const StudentUpdate& update) {
         "surname = CASE WHEN $4::boolean THEN $5::text ELSE surname END, "
         "department = CASE WHEN $6::boolean THEN $7::text ELSE department END, "
         "email = CASE WHEN $8::boolean THEN $9::text ELSE email END "
-        "WHERE id = $1",
+        "WHERE id = $1 AND (NOT $8::boolean OR NOT EXISTS ("
+        "SELECT 1 FROM students AS other WHERE other.email = $9::text AND other.id <> $1))",
         update.id, update.name.has_value(), update.name.value_or(""),
         update.surname.has_value(), update.surname.value_or(""),
         update.department.has_value(), update.department.value_or(""),
