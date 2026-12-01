@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-ENV_FILE="${ROOT_DIR}/.env"
+ENV_FILE="${ENV_FILE:-${ROOT_DIR}/.env}"
 
 if [[ ! -f "${ENV_FILE}" ]]; then
     cp "${ROOT_DIR}/.env.example" "${ENV_FILE}"
@@ -50,7 +50,9 @@ docker volume inspect "${DOCKER_VOLUME}" >/dev/null 2>&1 || docker volume create
 
 if docker container inspect "${DB_CONTAINER}" >/dev/null 2>&1; then
     ensure_network_membership "${DB_CONTAINER}"
-    docker start "${DB_CONTAINER}" >/dev/null
+    if [[ "$(docker inspect --format '{{.State.Running}}' "${DB_CONTAINER}")" != true ]]; then
+        docker start "${DB_CONTAINER}" >/dev/null
+    fi
 else
     docker run -d \
         --name "${DB_CONTAINER}" \
