@@ -5,6 +5,7 @@
 
 namespace {
 int failures = 0;
+
 void expect(bool condition, const std::string& description) {
     if (condition) {
         std::cout << "[PASS] " << description << '\n';
@@ -23,7 +24,11 @@ int main() {
     expect(!validator::is_non_empty("   "), "whitespace-only text is rejected");
     expect(validator::is_valid_email("student@example.edu"), "valid email is accepted");
     expect(!validator::is_valid_email("not-an-email"), "invalid email is rejected");
-    if (failures != 0) return 1;
+
+    if (failures != 0) {
+        std::cerr << failures << " test(s) failed.\n";
+        return 1;
+    }
     std::cout << "All unit tests passed.\n";
     return 0;
 }

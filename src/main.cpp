@@ -13,13 +13,13 @@ namespace {
 using Options = std::unordered_map<std::string, std::string>;
 
 void print_usage() {
-    std::cout << "Student Information System\\n\\n"
-              << "Usage:\\n"
-              << "  sis add --id ID --name NAME --surname SURNAME --dept DEPARTMENT --email EMAIL\\n"
-              << "  sis list\\n"
-              << "  sis update --id ID [--name NAME] [--surname SURNAME] [--dept DEPARTMENT] [--email EMAIL]\\n"
-              << "  sis delete --id ID\\n"
-              << "  sis --help\\n";
+    std::cout << "Student Information System\n\n"
+              << "Usage:\n"
+              << "  sis add --id ID --name NAME --surname SURNAME --dept DEPARTMENT --email EMAIL\n"
+              << "  sis list\n"
+              << "  sis update --id ID [--name NAME] [--surname SURNAME] [--dept DEPARTMENT] [--email EMAIL]\n"
+              << "  sis delete --id ID\n"
+              << "  sis --help\n";
 }
 
 Options parse_options(int argc, char* argv[], int start) {
@@ -61,11 +61,14 @@ std::string env(const char* key, const char* fallback) {
 
 std::string quote_conn_value(const std::string& value) {
     std::string escaped;
-    for (char character : value) {
-        if (character == '\\\\' || character == '\\'') escaped += '\\\\';
-        escaped += character;
+    escaped.reserve(value.size());
+    for (const char character : value) {
+        if (character == '\\' || character == '"') {
+            escaped.push_back('\\');
+        }
+        escaped.push_back(character);
     }
-    return "'" + escaped + "'";
+    return "\"" + escaped + "\"";
 }
 
 std::string connection_string() {
@@ -80,7 +83,8 @@ void validate_student(const Student& student) {
     if (!validator::is_positive_id(student.id)) {
         throw std::invalid_argument("Student ID must be positive.");
     }
-    if (!validator::is_non_empty(student.name) || !validator::is_non_empty(student.surname) ||
+    if (!validator::is_non_empty(student.name) ||
+        !validator::is_non_empty(student.surname) ||
         !validator::is_non_empty(student.department)) {
         throw std::invalid_argument("Name, surname, and department cannot be empty.");
     }
@@ -95,6 +99,7 @@ int main(int argc, char* argv[]) {
         print_usage();
         return argc < 2 ? 1 : 0;
     }
+
     try {
         const std::string command = argv[1];
         const Options options = parse_options(argc, argv, 2);
@@ -112,7 +117,7 @@ int main(int argc, char* argv[]) {
             validate_student(student);
             database.add_student(student);
             logger::info("Added student ID " + std::to_string(student.id));
-            std::cout << "Student added successfully.\\n";
+            std::cout << "Student added successfully.\n";
         } else if (command == "list") {
             const auto students = database.list_students();
             print_students(students);
@@ -137,17 +142,17 @@ int main(int argc, char* argv[]) {
             }
             if (database.update_student(update)) {
                 logger::info("Updated student ID " + std::to_string(update.id));
-                std::cout << "Student updated successfully.\\n";
+                std::cout << "Student updated successfully.\n";
             } else {
-                std::cout << "Student not found.\\n";
+                std::cout << "Student not found.\n";
             }
         } else if (command == "delete") {
             const int id = parse_id(required(options, "id"));
             if (database.delete_student(id)) {
                 logger::info("Deleted student ID " + std::to_string(id));
-                std::cout << "Student deleted successfully.\\n";
+                std::cout << "Student deleted successfully.\n";
             } else {
-                std::cout << "Student not found.\\n";
+                std::cout << "Student not found.\n";
             }
         } else {
             print_usage();

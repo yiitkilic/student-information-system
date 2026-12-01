@@ -24,9 +24,10 @@ std::string timestamp() {
 
 namespace logger {
 void info(const std::string& message) {
-    std::clog << timestamp() << " [INFO] " << message << '\\n';
+    std::clog << timestamp() << " [INFO] " << message << '\n';
 }
+
 void error(const std::string& message) {
-    std::cerr << timestamp() << " [ERROR] " << message << '\\n';
+    std::cerr << timestamp() << " [ERROR] " << message << '\n';
 }
 }  // namespace logger
