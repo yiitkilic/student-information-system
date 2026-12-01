@@ -4,16 +4,16 @@ An individual System Programming term project: a C++ command-line Student Inform
 
 ## Project status
 
-The initial project foundation is in place. The C++17 application includes CRUD operations through libpqxx, input validation, transaction usage, and timestamped logging. Unit tests cover input validation. PostgreSQL integration tests exercise insert, list, update, delete, duplicate-record handling, and explicit rollback against a disposable PostgreSQL test service in GitHub Actions. The local Docker network and volume lifecycle still require a live demonstration on the development machine.
+The C++17 application includes PostgreSQL CRUD operations through libpqxx 7.10.7, input validation, transaction usage, and timestamped logging. Unit tests cover input validation. PostgreSQL integration tests exercise insert, read, update, delete, duplicate-record handling, and explicit rollback against a disposable test service in GitHub Actions.
 
 ## Planned capabilities
 
 - Add, list, update, and delete student records.
-- PostgreSQL access through libpqxx with transaction management.
+- PostgreSQL access through **libpqxx 7.10.7** with transaction management.
 - Input validation, error handling, and operation logging.
 - Unit and PostgreSQL integration tests.
 - Two Docker containers: the application and the official PostgreSQL image.
-- Bash orchestration scripts; Docker Compose is not used.
+- Bash orchestration scripts; **Docker Compose is not used**.
 - GitHub Actions build, test, and ShellCheck workflow.
 - Public application image on Docker Hub.
 

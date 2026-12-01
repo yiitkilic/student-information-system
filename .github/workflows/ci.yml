@@ -28,14 +28,20 @@ jobs:
           --health-retries 5
     env:
       TEST_DATABASE_URL: host=127.0.0.1 port=5432 dbname=sis_test user=sis_test password=sis_test_password
+      PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install base build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev libpq-dev shellcheck
+          sudo apt-get install -y build-essential ca-certificates cmake git libpq-dev pkg-config shellcheck
+
+      - name: Install and verify pinned libpqxx
+        run: |
+          ./scripts/install-libpqxx.sh
+          test "$(pkg-config --modversion libpqxx)" = "7.10.7"
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSIS_ENABLE_INTEGRATION_TESTS=ON
@@ -51,12 +57,3 @@ jobs:
 
       - name: Build application image
         run: docker build --tag sis-project-app:ci .
-
-      - name: Capture integration-test backtrace on failure
-        if: failure()
-        env:
-          TEST_DATABASE_URL: host=127.0.0.1 port=5432 dbname=sis_test user=sis_test password=sis_test_password
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gdb
-          gdb --batch --ex "set pagination off" --ex run --ex bt --args ./build/sis_integration_tests || true
