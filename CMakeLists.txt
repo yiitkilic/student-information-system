@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.16)
+project(student_information_system VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBPQXX REQUIRED IMPORTED_TARGET libpqxx)
+
+add_library(sis_core
+    src/database.cpp
+    src/logger.cpp
+    src/student.cpp
+    src/validator.cpp
+)
+target_include_directories(sis_core PUBLIC include)
+target_link_libraries(sis_core PUBLIC PkgConfig::LIBPQXX)
+target_compile_options(sis_core PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(sis src/main.cpp)
+target_link_libraries(sis PRIVATE sis_core)
+target_compile_options(sis PRIVATE -Wall -Wextra -Wpedantic)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(sis_unit_tests tests/unit_tests.cpp src/validator.cpp)
+    target_include_directories(sis_unit_tests PRIVATE include)
+    target_compile_options(sis_unit_tests PRIVATE -Wall -Wextra -Wpedantic)
+    add_test(NAME sis_unit_tests COMMAND sis_unit_tests)
+endif()
