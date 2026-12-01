@@ -63,12 +63,12 @@ std::string quote_conn_value(const std::string& value) {
     std::string escaped;
     escaped.reserve(value.size());
     for (const char character : value) {
-        if (character == '\\' || character == '"') {
+        if (character == '\\' || character == static_cast<char>(39)) {
             escaped.push_back('\\');
         }
         escaped.push_back(character);
     }
-    return "\"" + escaped + "\"";
+    return std::string(1, static_cast<char>(39)) + escaped + static_cast<char>(39);
 }
 
 std::string connection_string() {
