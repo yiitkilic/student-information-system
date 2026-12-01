@@ -23,9 +23,18 @@ target_link_libraries(sis PRIVATE sis_core)
 target_compile_options(sis PRIVATE -Wall -Wextra -Wpedantic)
 
 include(CTest)
+option(SIS_ENABLE_INTEGRATION_TESTS "Build tests that connect to a PostgreSQL database" OFF)
+
 if(BUILD_TESTING)
     add_executable(sis_unit_tests tests/unit_tests.cpp src/validator.cpp)
     target_include_directories(sis_unit_tests PRIVATE include)
     target_compile_options(sis_unit_tests PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME sis_unit_tests COMMAND sis_unit_tests)
+
+    if(SIS_ENABLE_INTEGRATION_TESTS)
+        add_executable(sis_integration_tests tests/integration_tests.cpp)
+        target_link_libraries(sis_integration_tests PRIVATE sis_core)
+        target_compile_options(sis_integration_tests PRIVATE -Wall -Wextra -Wpedantic)
+        add_test(NAME sis_integration_tests COMMAND sis_integration_tests)
+    endif()
 endif()

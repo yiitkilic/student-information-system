@@ -12,20 +12,42 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: sis_test
+          POSTGRES_PASSWORD: sis_test_password
+          POSTGRES_DB: sis_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sis_test -d sis_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: host=127.0.0.1 port=5432 dbname=sis_test user=sis_test password=sis_test_password
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev libpq-dev shellcheck
+
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSIS_ENABLE_INTEGRATION_TESTS=ON
+
       - name: Build
         run: cmake --build build --parallel
-      - name: Run unit tests
+
+      - name: Run unit and PostgreSQL integration tests
         run: ctest --test-dir build --output-on-failure
+
       - name: Check shell scripts
         run: shellcheck scripts/*.sh sis
+
       - name: Build application image
         run: docker build --tag sis-project-app:ci .
