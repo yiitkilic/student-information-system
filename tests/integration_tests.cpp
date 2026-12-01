@@ -35,6 +35,9 @@ int count_student_id(const std::vector<Student>& students, int id) {
 }  // namespace
 
 int main() {
+    std::cout.setf(std::ios::unitbuf);
+    std::cerr.setf(std::ios::unitbuf);
+
     const char* connection_string = std::getenv("TEST_DATABASE_URL");
     if (connection_string == nullptr || std::string(connection_string).empty()) {
         std::cerr << "TEST_DATABASE_URL must contain a PostgreSQL connection string.\n";
