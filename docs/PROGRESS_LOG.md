@@ -18,14 +18,15 @@ This log records actual repository work and current status. It is a repository d
 - Merged PR #12 with a safe Blackboard ZIP packaging script and CI artifact upload.
 - Merged PR #13 with PostgreSQL CHECK-constraint integration tests for zero and negative IDs.
 - Merged PR #14 by extracting CLI parsing into its own module and adding independent parser tests.
+- Merged PR #15 with the secret-safe Docker Hub publishing workflow and updated test/progress documentation.
 - Verified three CTest executables: 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks (48 assertions total).
 - Verified CI build, CTest, ShellCheck, Docker lifecycle smoke tests, and Blackboard ZIP artifact creation/upload.
 
 ## Current GitHub workflow evidence
 
-- Pull requests merged: #2, #10, #11, #12, #13, and #14.
+- Pull requests merged: #2 and #10 through #15 (7 meaningful PRs).
 - Issues opened for the assignment: #1 and #3 through #9 (8 issues in total).
-- Review records are present on the pull requests.
+- 12 PR review records are present; these are self-review comments, not independent teammate approvals.
 - See the [repository pull requests](https://github.com/yiitkilic/student-information-system/pulls), [issues](https://github.com/yiitkilic/student-information-system/issues), and [Actions runs](https://github.com/yiitkilic/student-information-system/actions) for the live evidence.
 
 ## Remaining account- or course-owner actions
@@ -40,5 +41,5 @@ This log records actual repository work and current status. It is a repository d
 
 ## Release automation added
 
-- Added `Create GitHub v1.0 Release` as a manual GitHub Actions workflow. It refuses to create a release unless the public Docker Hub versioned and latest tags can be pulled and the account owner explicitly confirms the WSL/Docker Desktop smoke test.
+- Added `Create GitHub v1.0 Release` as a manual GitHub Actions workflow in PR #17 (pending merge at the time of this log update). It refuses to create a release unless the public Docker Hub versioned and latest tags can be pulled and the account owner explicitly confirms the WSL/Docker Desktop smoke test.
 - The workflow creates a non-overwriting Git tag and GitHub release on `main`.
