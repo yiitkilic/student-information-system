@@ -1,45 +1,48 @@
 # Verified Project Progress Log
 
-This log records actual repository work and current status. It is a repository document, not a substitute for the assignment's separate requirement to make weekly GitHub Wiki edits.
+This log records work that is present in the repository or verifiable in GitHub. It does not count drafts as published Wiki edits, automated CI as a local-machine test, or self-review comments as peer approvals.
 
 ## 1 December 2026 — Core project foundation
 
 - Established the `main`, `develop`, and `feature/*` workflow.
 - Created GitHub issues and phase milestones for setup, Docker/Bash, and application/testing.
-- Implemented the C++17 CLI, PostgreSQL/libpqxx data layer, validators, logger, and CRUD/transaction handling.
+- Implemented the C++17 CLI, PostgreSQL/libpqxx data layer, validators, logger, CRUD operations, and transaction handling.
 - Added the Dockerfile, PostgreSQL/app container scripts, private network, named volume, and ShellCheck-compliant Bash operations.
 - Added unit/integration tests and the initial GitHub Actions pipeline.
-- Merged PR #2 into `develop`; the foundational change contained 20 commits.
+- Merged PR #2 into `develop`.
 
-## 2 December 2026 — Verification and submission improvements
+## 2 December 2026 — Verification, release automation, and handoff
 
-- Merged PR #10 with a timed presentation demo script, Q&A, release checklist, and updated user manual.
-- Merged PR #11 with negative CLI smoke tests for zero IDs, invalid email, missing required fields, duplicate options, and duplicate email insertion.
-- Merged PR #12 with a safe Blackboard ZIP packaging script and CI artifact upload.
-- Merged PR #13 with PostgreSQL CHECK-constraint integration tests for zero and negative IDs.
+- Merged PR #10 with the timed presentation demo script, Q&A, release checklist, and updated user manual.
+- Merged PR #11 with negative CLI smoke tests for invalid IDs, invalid email, missing required fields, duplicate options, and duplicate email insertion.
+- Merged PR #12 with the safe Blackboard ZIP packaging script and CI artifact upload.
+- Merged PR #13 with PostgreSQL CHECK-constraint integration tests.
 - Merged PR #14 by extracting CLI parsing into its own module and adding independent parser tests.
-- Merged PR #15 with the secret-safe Docker Hub publishing workflow and updated test/progress documentation.
+- Merged PR #15 with the secret-safe Docker Hub publishing workflow.
+- Merged PR #16 to promote the release candidate from `develop` to `main`.
+- Merged PR #17 with the guarded GitHub v1.0 release workflow.
 - Verified three CTest executables: 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks (48 assertions total).
-- Verified CI build, CTest, ShellCheck, Docker lifecycle smoke tests, and Blackboard ZIP artifact creation/upload.
+- Verified the main-branch GitHub Actions run #85: C++ configure/build, CTest, ShellCheck, Docker lifecycle/CLI smoke tests, ZIP creation, and artifact upload all succeeded.
+- Prepared a handoff ZIP containing the project source, presentation slides, and Turkish speaking notes/Q&A.
 
-## Current GitHub workflow evidence
+## GitHub activity audit — 2 December 2026
 
-- Pull requests merged: #2 and #10 through #15 (7 meaningful PRs).
-- Issues opened for the assignment: #1 and #3 through #9 (8 issues in total).
-- 12 PR review records are present; these are self-review comments, not independent teammate approvals.
-- See the [repository pull requests](https://github.com/yiitkilic/student-information-system/pulls), [issues](https://github.com/yiitkilic/student-information-system/issues), and [Actions runs](https://github.com/yiitkilic/student-information-system/actions) for the live evidence.
+- Merged pull requests: #2 and #10 through #17 (9 merged PRs).
+- Assignment issues created: #1 and #3 through #9 (8 issues).
+- PR review records: 13. All 13 are `COMMENTED` records authored by `yiitkilic`; they are self-review comments, not independent teammate reviews or approvals.
+- Main release-candidate commit: `0311145b479f0bba80aaddc2e64034efd4a4b41f`.
+- Main CI run #85: https://github.com/yiitkilic/student-information-system/actions/runs/46845709876
+- CI artifact ID: `15586606542`, uploaded 2 December 2026 and shown by GitHub as expiring 1 January 2027.
+- Repository evidence: https://github.com/yiitkilic/student-information-system
 
-## Remaining account- or course-owner actions
+## Outstanding items — do not mark these complete yet
 
-- Publish the public Docker Hub image under the required school-account namespace with `v1.0` and `latest` tags.
-- Confirm unauthenticated pull access and add the real image URL to README.md.
-- Complete the required Wiki edits and GitHub Projects board updates in the actual Wiki/Projects interfaces. This log does not count as those edits.
-- Run the installation and Docker smoke test on the student's own WSL/Docker Desktop environment.
-- Create the final release/tag `v1.0` after image publication and local verification.
-- Confirm with the instructor whether a late submission is accepted, because the supplied 2025 due dates have passed.
+- **Docker Hub:** The public `sis-project-app` image has not been verified. The account owner must create/use the public repository, configure the two Actions secrets, run the publish workflow, and verify unauthenticated pulls.
+- **Local verification:** The final installation and Docker smoke test has not been run on the student's own WSL/Docker Desktop machine. A green CI Docker test is not a substitute for this.
+- **GitHub Wiki:** The actual Wiki requirement is not complete. A repository progress file is not a Wiki edit.
+- **GitHub Projects:** The actual Project board update target is not complete. The board exists, but 15 authentic status/item updates have not been verified.
+- **Peer reviews:** The 13 self-authored review comments do not establish the requested independent peer-review activity. A real classmate/collaborator must review the work if the rubric requires peer reviews.
+- **Release:** The guarded `v1.0` workflow is merged, but the Git tag and GitHub release have deliberately not been created. The workflow requires public Docker Hub tags and explicit confirmation of the local WSL/Docker smoke test.
+- **Submission:** The Blackboard upload has not been performed.
+- **Instructor approval:** The supplied project guideline lists 18 December 2025 as the Blackboard deadline and 22–29 December 2025 as the presentation window. These dates are past as of 2 December 2026, so late-submission acceptance must be confirmed with the instructor.
 
-
-## Release automation added
-
-- Added `Create GitHub v1.0 Release` as a manual GitHub Actions workflow in PR #17 (pending merge at the time of this log update). It refuses to create a release unless the public Docker Hub versioned and latest tags can be pulled and the account owner explicitly confirms the WSL/Docker Desktop smoke test.
-- The workflow creates a non-overwriting Git tag and GitHub release on `main`.
