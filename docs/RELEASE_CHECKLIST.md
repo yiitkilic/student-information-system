@@ -35,7 +35,7 @@ This document records the remaining release actions. It deliberately distinguish
 - [ ] Add the required weekly notes to the repository Wiki.
 - [ ] Make and record the required updates in GitHub Projects.
 - [ ] Confirm all required GitHub activity counts against the instructor's rubric.
-- [ ] Create the final GitHub release/tag `v1.0` after the image and local verification are complete.
+- [ ] After the image is public and local WSL verification is complete, run Actions → Create GitHub v1.0 Release from the `main` branch; it checks the public `v1.0` and `latest` tags, requires local-test confirmation, and creates the Git tag/release.
 - [ ] Prepare the Blackboard ZIP using the exact filename format required by the instructor and upload it to the correct course dropbox.
 
 ## Commands for the student's local final verification
@@ -62,6 +62,7 @@ For integration tests on a local disposable PostgreSQL database, follow the exac
 3. Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (Docker Hub access token with write permission).
 4. Run Actions → Publish Docker Hub Image → Run workflow, set image tag to `v1.0`, and start the workflow.
 5. Verify the public `v1.0` and `latest` tags from a signed-out browser/session.
+6. Run Actions → Create GitHub v1.0 Release from the `main` branch. Confirm the local WSL/Docker smoke test has been performed when prompted.
 
 ### Local route
 

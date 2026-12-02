@@ -75,7 +75,7 @@ By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written 
 
 ## Docker Hub
 
-The public image is not published yet. Create a public Docker Hub repository named `sis-project-app`, then add repository Actions secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with write permission). The `Publish Docker Hub Image` workflow can then be run manually with image tag `v1.0`, or triggered by pushing a `v*` tag. It publishes both `<dockerhub-username>/sis-project-app:v1.0` and `latest`. The real public image URL must replace this note only after an unauthenticated pull is verified. The alternative local route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
+The public image is not published yet. Create a public Docker Hub repository named `sis-project-app`, then add repository Actions secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with write permission). Run `Publish Docker Hub Image` manually with tag `v1.0`; it publishes both `<dockerhub-username>/sis-project-app:v1.0` and `latest`. After confirming the public image can be pulled and completing the local WSL/Docker smoke test, run `Create GitHub v1.0 Release` from the `main` branch in Actions. That workflow checks both public Docker Hub tags, requires an explicit confirmation of the local test, then creates the `v1.0` Git tag and GitHub release at the current `main` commit. The real public image URL should replace this note only after an unauthenticated pull is verified. The alternative local route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
 
 ## Security
 
