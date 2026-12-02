@@ -65,6 +65,14 @@ Run the complete Docker lifecycle smoke test (Docker daemon must be running):
 
     bash tests/docker_smoke.sh
 
+## Create the Blackboard submission ZIP
+
+After committing all final changes, run:
+
+    bash scripts/package-submission.sh
+
+By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written to `dist/`. The script includes committed project files only, excludes Git metadata and local secrets, and verifies required deliverables. You can override the filename parts with `STUDENT_NUMBER`, `STUDENT_NAME`, and `STUDENT_SURNAME` environment variables. Place presentation files in a tracked `presentation/` directory if they should be included in a repository archive.
+
 ## Docker Hub
 
 The final public application image URL will be added here after the Docker Hub repository is created and the final image is published. Required image naming format: [school-username]/sis-project-app with v1.0 and latest tags.
