@@ -2,17 +2,19 @@
 
 This log records work that is present in the repository or verifiable in GitHub. It does not count drafts as published Wiki edits, automated CI as a local-machine test, or self-review comments as peer approvals.
 
-## 1 December 2026 — Core project foundation
+## 1 December 2026 — Repository creation and initial setup
 
-- Established the `main`, `develop`, and `feature/*` workflow.
-- Created GitHub issues and phase milestones for setup, Docker/Bash, and application/testing.
-- Implemented the C++17 CLI, PostgreSQL/libpqxx data layer, validators, logger, CRUD operations, and transaction handling.
-- Added the Dockerfile, PostgreSQL/app container scripts, private network, named volume, and ShellCheck-compliant Bash operations.
-- Added unit/integration tests and the initial GitHub Actions pipeline.
-- Merged PR #2 into `develop`.
+- Created the public GitHub repository at approximately 01:02 (Europe/Istanbul).
+- Added the initial `README.md`, `LICENSE`, and `.gitignore`.
+- Opened issue #1, “Initialize project structure”.
+- By the end of the local calendar day, the repository history contained five raw commits; four of these were temporary placeholder-file operations, not meaningful feature-development commits.
+- At the Week 1 cut-off (1 December, 23:59 Europe/Istanbul), there was one issue and no pull request. The repository tree contained only the three initial files.
+- The Week 1 report is recorded in [WEEK1_ACTIVITY_REPORT.md](WEEK1_ACTIVITY_REPORT.md). It separates this cut-off from the work completed on the 2 December check-in day.
 
-## 2 December 2026 — Verification, release automation, and handoff
+## 2 December 2026 — Project foundation, verification, release automation, and handoff
 
+- Opened and merged PR #2 after the Week 1 cut-off; it introduced the C++17/PostgreSQL project foundation, Docker/Bash setup, initial tests, and CI pipeline.
+- Opened the remaining project issues #3–#9 and established the `main`, `develop`, and `feature/*` development workflow.
 - Merged PR #10 with the timed presentation demo script, Q&A, release checklist, and updated user manual.
 - Merged PR #11 with negative CLI smoke tests for invalid IDs, invalid email, missing required fields, duplicate options, and duplicate email insertion.
 - Merged PR #12 with the safe Blackboard ZIP packaging script and CI artifact upload.
@@ -23,17 +25,20 @@ This log records work that is present in the repository or verifiable in GitHub.
 - Merged PR #17 with the guarded GitHub v1.0 release workflow.
 - Merged PR #18 with the final audit and corrected release checklist.
 - Merged PR #19 to synchronize the release updates from `main` back into `develop`.
+- Merged PR #20 to update final activity counts.
+- Merged PR #21 with the Week 1 activity report.
 - Verified three CTest executables: 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks (48 assertions total).
 - Verified the main-branch GitHub Actions run #85: C++ configure/build, CTest, ShellCheck, Docker lifecycle/CLI smoke tests, ZIP creation, and artifact upload all succeeded.
 - Prepared a handoff ZIP containing the project source, presentation slides, and Turkish speaking notes/Q&A.
 
 ## GitHub activity audit — 2 December 2026 (updated after PR #19 and PR #20)
 
-- Merged pull requests: #2 and #10 through #20 (12 merged PRs), including the audit and branch-synchronization follow-ups.
+- Merged pull requests: #2 and #10 through #21 (13 merged PRs), including the audit, branch-synchronization, and Week 1 report follow-ups.
 - Assignment issues created: #1 and #3 through #9 (8 issues).
-- PR review records: 13. All 13 are `COMMENTED` records authored by `yiitkilic`; they are self-review comments, not independent teammate reviews or approvals.
+- PR review records include self-authored `COMMENTED` reviews by `yiitkilic`; they are self-review comments, not independent teammate reviews or approvals.
 - Release-candidate commit before the documentation audit: `0311145b479f0bba80aaddc2e64034efd4a4b41f`.
-- Main CI run #85: https://github.com/yiitkilic/student-information-system/actions/runs/46845709876
+- Main CI run #89: https://github.com/yiitkilic/student-information-system/actions/runs/46930813403
+- Week 1 report CI run #90: https://github.com/yiitkilic/student-information-system/actions/runs/46950907155
 - CI artifact ID: `15586606542`, uploaded 2 December 2026 and shown by GitHub as expiring 1 January 2027.
 - Repository evidence: https://github.com/yiitkilic/student-information-system
 
@@ -46,5 +51,5 @@ This log records work that is present in the repository or verifiable in GitHub.
 - **Peer reviews:** The 13 self-authored review comments do not establish the requested independent peer-review activity. A real classmate/collaborator must review the work if the rubric requires peer reviews.
 - **Release:** The guarded `v1.0` workflow is merged, but the Git tag and GitHub release have deliberately not been created. The workflow requires public Docker Hub tags and explicit confirmation of the local WSL/Docker smoke test.
 - **Submission:** The Blackboard upload has not been performed.
-- **Instructor approval:** The supplied project guideline lists 18 December 2025 as the Blackboard deadline and 22–29 December 2025 as the presentation window. These dates are past as of 2 December 2026, so late-submission acceptance must be confirmed with the instructor.
+- **Course schedule:** The instructor's date correction is applied throughout this repository: the Blackboard deadline is 18 December 2026 and the presentation window is 22–29 December 2026. The Week 1 report/check-in is dated 2 December 2026.
 

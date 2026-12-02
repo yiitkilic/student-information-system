@@ -71,7 +71,7 @@ The release workflow deliberately refuses to proceed without the public image ta
 ## Final submission
 
 - [ ] Review the handoff ZIP contents.
-- [ ] Confirm the instructor accepts a late submission; the supplied guideline's 18 December 2025 Blackboard deadline and 22–29 December 2025 presentation window have passed as of 2 December 2026.
+- [ ] Confirm the instructor accepts a late submission; the corrected 2026 schedule lists 18 December 2026 for Blackboard submission and 22–29 December 2026 for presentations.
 - [ ] Upload the accepted ZIP to the correct Blackboard course dropbox.
 - [ ] Send the instructor the repository link and any required presentation materials.
 
