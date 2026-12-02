@@ -30,18 +30,24 @@ std::vector<Student> Database::list_students() {
     pqxx::read_transaction transaction(connection_);
     const auto rows = transaction.exec(
         "SELECT id, name, surname, department, email FROM students ORDER BY id");
+
     std::vector<Student> students;
     students.reserve(rows.size());
+
     for (const auto& row : rows) {
         students.push_back(Student{row[0].as<int>(), row[1].as<std::string>(),
                                    row[2].as<std::string>(), row[3].as<std::string>(),
                                    row[4].as<std::string>()});
     }
+
     return students;
 }
 
 bool Database::update_student(const StudentUpdate& update) {
     pqxx::work transaction(connection_);
+
+    // The boolean parameters tell PostgreSQL which fields should be changed.
+    // This lets us update any combination of fields in one query.
     const auto result = transaction.exec_params(
         "UPDATE students SET "
         "name = CASE WHEN $2::boolean THEN $3::text ELSE name END, "
@@ -54,6 +60,7 @@ bool Database::update_student(const StudentUpdate& update) {
         update.surname.has_value(), update.surname.value_or(""),
         update.department.has_value(), update.department.value_or(""),
         update.email.has_value(), update.email.value_or(""));
+
     transaction.commit();
     return result.affected_rows() > 0;
 }
