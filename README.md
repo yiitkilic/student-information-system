@@ -34,7 +34,7 @@ The Docker smoke test starts the two-container system twice, checks the CLI CRUD
 3. Start the system with ./scripts/start.sh.
 4. Use ./sis --help to display CLI usage.
 
-See [MANUAL.md](MANUAL.md) for CRUD examples and container lifecycle operations. The timed [live demo script and Q&A](docs/DEMO_SCRIPT.md) and the [release/submission checklist](docs/RELEASE_CHECKLIST.md) are also available.
+See [MANUAL.md](MANUAL.md) for CRUD examples and container lifecycle operations. The timed [live demo script and Q&A](docs/DEMO_SCRIPT.md) and the [release/submission checklist](docs/RELEASE_CHECKLIST.md) are also available. The timed [live demo script and Q&A](docs/DEMO_SCRIPT.md) and the [release/submission checklist](docs/RELEASE_CHECKLIST.md) are also available.
 
 ## Build and test locally
 
@@ -64,6 +64,14 @@ Check all shell scripts:
 Run the complete Docker lifecycle smoke test (Docker daemon must be running):
 
     bash tests/docker_smoke.sh
+
+## Create the Blackboard submission ZIP
+
+After committing all final changes, run:
+
+    bash scripts/package-submission.sh
+
+By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written to `dist/`. The script includes committed project files only, excludes Git metadata and local secrets, and verifies required deliverables. You can override the filename parts with `STUDENT_NUMBER`, `STUDENT_NAME`, and `STUDENT_SURNAME` environment variables. Place presentation files in a tracked `presentation/` directory if they should be included in a repository archive.
 
 ## Docker Hub
 

@@ -32,3 +32,6 @@ compile_commands.json
 *.swp
 .vscode/
 .idea/
+
+# Generated Blackboard submission archive
+dist/
