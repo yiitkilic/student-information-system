@@ -40,7 +40,7 @@ After the Week 1 cut-off, the project was substantially developed. The following
 - The Dockerfile, PostgreSQL and application container setup, private network, named volume and required Bash scripts were added.
 - Unit, CLI-parser and PostgreSQL integration tests were expanded. The current suite contains 12 input-validation checks, 15 CLI-parser checks and 21 PostgreSQL integration checks (48 assertions in total).
 - GitHub Actions CI, ShellCheck and Docker lifecycle/CLI smoke tests were configured and passed in the latest main-branch run (#91).
-- By the end of the 2 December check-in day, the repository had 14 merged pull requests (#2 and #10–#22) and 8 assignment issues (#1 and #3–#9). These are cumulative check-in-day totals; they do not change the 1 December cut-off figures above.
+- At the report's 2 December check-in snapshot (before the later report-only audit PR #23), the repository had 14 merged pull requests (#2 and #10–#22) and 8 assignment issues (#1 and #3–#9). These are cumulative check-in-day totals; they do not change the 1 December cut-off figures above. PR #23 later amended the report wording and is not counted in this snapshot.
 - A presentation, demo script, Q&A notes and submission package were prepared.
 
 This section is a check-in-day update. These activities are not backdated or counted as Week 1 work completed by 1 December.
