@@ -69,6 +69,30 @@ int main() {
         expect(count_student_id(database.list_students(), student_id) == 1,
                "duplicate ID attempt leaves the original row unchanged");
 
+        bool zero_id_rejected = false;
+        try {
+            database.add_student(Student{
+                0, "Invalid", "ZeroId", "CSE", "invalid.zero@example.edu"
+            });
+        } catch (const pqxx::sql_error&) {
+            zero_id_rejected = true;
+        }
+        expect(zero_id_rejected, "PostgreSQL CHECK constraint rejects a zero student ID");
+        expect(!contains_student(database.list_students(), 0),
+               "zero student ID is not persisted");
+
+        bool negative_id_rejected = false;
+        try {
+            database.add_student(Student{
+                -1, "Invalid", "NegativeId", "CSE", "invalid.negative@example.edu"
+            });
+        } catch (const pqxx::sql_error&) {
+            negative_id_rejected = true;
+        }
+        expect(negative_id_rejected, "PostgreSQL CHECK constraint rejects a negative student ID");
+        expect(!contains_student(database.list_students(), -1),
+               "negative student ID is not persisted");
+
         const Student second_student{
             second_student_id, "Grace", "Hopper", "CSE", "grace.hopper@example.edu"
         };
