@@ -9,6 +9,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBPQXX REQUIRED IMPORTED_TARGET libpqxx=7.10.7)
 
 add_library(sis_core
+    src/cli_parser.cpp
     src/database.cpp
     src/logger.cpp
     src/student.cpp
@@ -30,6 +31,11 @@ if(BUILD_TESTING)
     target_include_directories(sis_unit_tests PRIVATE include)
     target_compile_options(sis_unit_tests PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME sis_unit_tests COMMAND sis_unit_tests)
+
+    add_executable(sis_cli_parser_tests tests/cli_parser_tests.cpp src/cli_parser.cpp src/validator.cpp)
+    target_include_directories(sis_cli_parser_tests PRIVATE include)
+    target_compile_options(sis_cli_parser_tests PRIVATE -Wall -Wextra -Wpedantic)
+    add_test(NAME sis_cli_parser_tests COMMAND sis_cli_parser_tests)
 
     if(SIS_ENABLE_INTEGRATION_TESTS)
         add_executable(sis_integration_tests tests/integration_tests.cpp)

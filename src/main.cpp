@@ -1,3 +1,4 @@
+#include "cli_parser.hpp"
 #include "database.hpp"
 #include "logger.hpp"
 #include "student.hpp"
@@ -7,11 +8,9 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <unordered_map>
+#include <vector>
 
 namespace {
-using Options = std::unordered_map<std::string, std::string>;
-
 void print_usage() {
     std::cout << "Student Information System\n\n"
               << "Usage:\n"
@@ -20,38 +19,6 @@ void print_usage() {
               << "  sis update --id ID [--name NAME] [--surname SURNAME] [--dept DEPARTMENT] [--email EMAIL]\n"
               << "  sis delete --id ID\n"
               << "  sis --help\n";
-}
-
-Options parse_options(int argc, char* argv[], int start) {
-    Options options;
-    for (int index = start; index < argc; index += 2) {
-        const std::string key = argv[index];
-        if (key.rfind("--", 0) != 0 || key.size() < 3 || index + 1 >= argc) {
-            throw std::invalid_argument("Expected option/value pairs, near: " + key);
-        }
-        const std::string value = argv[index + 1];
-        if (value.rfind("--", 0) == 0 || !options.emplace(key.substr(2), value).second) {
-            throw std::invalid_argument("Missing value or duplicate option: " + key);
-        }
-    }
-    return options;
-}
-
-std::string required(const Options& options, const std::string& key) {
-    const auto found = options.find(key);
-    if (found == options.end() || !validator::is_non_empty(found->second)) {
-        throw std::invalid_argument("Missing or empty required option: --" + key);
-    }
-    return found->second;
-}
-
-int parse_id(const std::string& value) {
-    std::size_t parsed = 0;
-    const int id = std::stoi(value, &parsed);
-    if (parsed != value.size() || !validator::is_positive_id(id)) {
-        throw std::invalid_argument("Student ID must be a positive integer.");
-    }
-    return id;
 }
 
 std::string env(const char* key, const char* fallback) {
@@ -102,7 +69,9 @@ int main(int argc, char* argv[]) {
 
     try {
         const std::string command = argv[1];
-        const Options options = parse_options(argc, argv, 2);
+        std::vector<std::string> arguments;
+        for (int index = 2; index < argc; ++index) arguments.emplace_back(argv[index]);
+        const cli::Options options = cli::parse_options(arguments);
         if (command == "list" && !options.empty()) {
             throw std::invalid_argument("The list command does not accept options.");
         }
@@ -111,9 +80,13 @@ int main(int argc, char* argv[]) {
         database.initialize_schema();
 
         if (command == "add") {
-            Student student{parse_id(required(options, "id")), required(options, "name"),
-                            required(options, "surname"), required(options, "dept"),
-                            required(options, "email")};
+            Student student{
+                cli::parse_positive_id(cli::required_option(options, "id")),
+                cli::required_option(options, "name"),
+                cli::required_option(options, "surname"),
+                cli::required_option(options, "dept"),
+                cli::required_option(options, "email")
+            };
             validate_student(student);
             if (database.add_student(student)) {
                 logger::info("Added student ID " + std::to_string(student.id));
@@ -128,7 +101,7 @@ int main(int argc, char* argv[]) {
             logger::info("Listed " + std::to_string(students.size()) + " student(s)");
         } else if (command == "update") {
             StudentUpdate update;
-            update.id = parse_id(required(options, "id"));
+            update.id = cli::parse_positive_id(cli::required_option(options, "id"));
             if (const auto found = options.find("name"); found != options.end()) update.name = found->second;
             if (const auto found = options.find("surname"); found != options.end()) update.surname = found->second;
             if (const auto found = options.find("dept"); found != options.end()) update.department = found->second;
@@ -151,7 +124,7 @@ int main(int argc, char* argv[]) {
                 std::cout << "Student not found or email is already in use.\n";
             }
         } else if (command == "delete") {
-            const int id = parse_id(required(options, "id"));
+            const int id = cli::parse_positive_id(cli::required_option(options, "id"));
             if (database.delete_student(id)) {
                 logger::info("Deleted student ID " + std::to_string(id));
                 std::cout << "Student deleted successfully.\n";
