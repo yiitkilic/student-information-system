@@ -4,7 +4,7 @@ An individual System Programming term project: a C++ command-line Student Inform
 
 ## Project status
 
-The C++17 application includes PostgreSQL CRUD operations through libpqxx 7.10.7, input validation, transaction usage, and timestamped logging. Unit tests cover input validation. PostgreSQL integration tests exercise insert, read, update, delete, duplicate-record handling, and explicit rollback against a disposable test service in GitHub Actions.
+The C++17 application includes PostgreSQL CRUD operations through libpqxx 7.10.7, a dedicated CLI argument parser, input validation, transaction usage, and timestamped logging. Automated tests include 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks across three CTest executables.
 
 The Docker smoke test starts the two-container system twice, checks the CLI CRUD commands, verifies that the database volume persists after stop.sh, and confirms reset.sh removes the volume.
 
@@ -13,7 +13,7 @@ The Docker smoke test starts the two-container system twice, checks the CLI CRUD
 - Add, list, update, and delete student records.
 - PostgreSQL access through libpqxx 7.10.7 with transaction management.
 - Input validation, meaningful error handling, and timestamped operation logging.
-- Unit tests and PostgreSQL integration tests.
+- 48 unit/integration assertions across three CTest executables, plus Docker lifecycle smoke tests.
 - Two Docker containers: the application and the official PostgreSQL image.
 - Bash orchestration; Docker Compose is not used.
 - GitHub Actions build, test, ShellCheck, and Docker lifecycle checks.
@@ -24,7 +24,7 @@ The Docker smoke test starts the two-container system twice, checks the CLI CRUD
 - src/: C++ implementation
 - tests/: unit, integration, and Docker smoke tests
 - scripts/: Docker lifecycle, libpqxx installation, and publishing scripts
-- .github/workflows/: GitHub Actions
+- .github/workflows/: GitHub Actions CI and optional Docker Hub publishing
 - CMakeLists.txt, Dockerfile, .env.example, README.md, INSTALL.md, MANUAL.md
 
 ## Quick start
@@ -75,7 +75,7 @@ By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written 
 
 ## Docker Hub
 
-The final public application image URL will be added here after the Docker Hub repository is created and the final image is published. Required image naming format: [school-username]/sis-project-app with v1.0 and latest tags.
+The public image is not published yet. Create a public Docker Hub repository named `sis-project-app`, then add repository Actions secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with write permission). The `Publish Docker Hub Image` workflow can then be run manually with image tag `v1.0`, or triggered by pushing a `v*` tag. It publishes both `<dockerhub-username>/sis-project-app:v1.0` and `latest`. The real public image URL must replace this note only after an unauthenticated pull is verified. The alternative local route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
 
 ## Security
 

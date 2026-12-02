@@ -90,11 +90,11 @@ Show the GitHub Actions workflow and explain that it:
 
 - installs the pinned libpqxx 7.10.7 dependency;
 - configures and builds the C++17 project;
-- runs 12 unit validation checks and 17 PostgreSQL integration checks;
+- runs 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks across three CTest executables;
 - runs ShellCheck on the Bash scripts;
 - runs a Docker lifecycle smoke test covering startup, CRUD, duplicate handling, volume persistence, stop, and reset.
 
-The latest recorded `develop` workflow run is linked here: [GitHub Actions run](https://github.com/yiitkilic/student-information-system/actions/runs/46771041773).
+The latest workflow evidence is available on the [GitHub Actions page](https://github.com/yiitkilic/student-information-system/actions). Open the newest successful `develop` run before the presentation.
 
 ## Safety notes
 
@@ -124,10 +124,10 @@ It stores PostgreSQL data independently from the database container, so removing
 The assignment explicitly prohibits it. The five Bash scripts create and manage the network, volume, database, and application containers directly.
 
 **What is the difference between unit and integration tests?**  
-Unit tests check input validation independently. Integration tests connect to a disposable PostgreSQL instance and verify CRUD, duplicate handling, constraints, and rollback behavior.
+The 12 validator checks and 15 CLI parser checks run independently of PostgreSQL. The 21 integration checks connect to a disposable PostgreSQL instance and verify CRUD, duplicate handling, CHECK constraints, and rollback behavior.
 
 **What is the role of GitHub Actions?**  
-It automatically builds the project, runs tests and ShellCheck, and executes the Docker lifecycle smoke test for pushes and pull requests.
+It automatically builds the project, runs all three CTest executables and ShellCheck, executes the Docker lifecycle smoke test, and creates/uploads the Blackboard submission ZIP artifact. Docker Hub publishing is a separate workflow and requires the account owner's repository secrets.
 
 **Why is libpqxx pinned to version 7.10.7?**  
 Pinning the dependency keeps local and CI builds reproducible and avoids silently changing behavior when the system package version changes.
