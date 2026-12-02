@@ -1,0 +1,92 @@
+name: Create GitHub v1.0 Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to create"
+        required: true
+        default: "v1.0"
+        type: string
+      local_verification_completed:
+        description: "Confirm the full Docker smoke test passed on the student's WSL/Docker Desktop setup"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate release inputs and local verification
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          LOCAL_VERIFICATION_COMPLETED: ${{ inputs.local_verification_completed }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          if [[ ! "${RELEASE_TAG}" =~ ^v[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tag must use the vMAJOR.MINOR format (for example v1.0)." >&2
+            exit 1
+          fi
+          if [[ "${LOCAL_VERIFICATION_COMPLETED}" != "true" ]]; then
+            echo "Confirm the WSL/Docker Desktop smoke test before creating a release." >&2
+            exit 1
+          fi
+          if [[ -z "${DOCKERHUB_USERNAME}" ]]; then
+            echo "Missing repository secret: DOCKERHUB_USERNAME" >&2
+            exit 1
+          fi
+
+      - name: Verify public Docker Hub image tags
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          docker pull "${DOCKERHUB_USERNAME}/sis-project-app:${RELEASE_TAG}"
+          docker pull "${DOCKERHUB_USERNAME}/sis-project-app:latest"
+
+      - name: Create Git tag and GitHub release on main
+        uses: actions/github-script@v7
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        with:
+          script: |
+            const tag = process.env.RELEASE_TAG;
+            const { owner, repo } = context.repo;
+            const main = await github.rest.git.getRef({
+              owner, repo, ref: "heads/main"
+            });
+            try {
+              await github.rest.git.getRef({
+                owner, repo, ref: `tags/${tag}`
+              });
+              core.setFailed(`Tag ${tag} already exists; refusing to overwrite it.`);
+              return;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            await github.rest.git.createRef({
+              owner, repo, ref: `refs/tags/${tag}`,
+              sha: main.data.object.sha
+            });
+            await github.rest.repos.createRelease({
+              owner, repo, tag_name: tag, target_commitish: "main",
+              name: `Student Information System ${tag}`,
+              draft: false, prerelease: false,
+              body: [
+                "Student Information System release.",
+                "",
+                "- C++17 CLI with PostgreSQL/libpqxx 7.10.7",
+                "- Docker application and PostgreSQL containers; no Docker Compose",
+                "- Bash lifecycle scripts and persistent named volume",
+                "- Validator, CLI parser, and PostgreSQL integration tests",
+                "- GitHub Actions CI, Docker smoke tests, and Blackboard package automation",
+                "",
+                "The release workflow verified the public Docker Hub versioned and latest tags."
+              ].join("\n")
+            });

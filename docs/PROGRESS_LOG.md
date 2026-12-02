@@ -36,3 +36,9 @@ This log records actual repository work and current status. It is a repository d
 - Run the installation and Docker smoke test on the student's own WSL/Docker Desktop environment.
 - Create the final release/tag `v1.0` after image publication and local verification.
 - Confirm with the instructor whether a late submission is accepted, because the supplied 2025 due dates have passed.
+
+
+## Release automation added
+
+- Added `Create GitHub v1.0 Release` as a manual GitHub Actions workflow. It refuses to create a release unless the public Docker Hub versioned and latest tags can be pulled and the account owner explicitly confirms the WSL/Docker Desktop smoke test.
+- The workflow creates a non-overwriting Git tag and GitHub release on `main`.
