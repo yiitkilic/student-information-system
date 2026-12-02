@@ -1,6 +1,5 @@
 #include "validator.hpp"
 
-#include <algorithm>
 #include <cctype>
 #include <regex>
 
@@ -10,9 +9,12 @@ bool is_positive_id(int id) {
 }
 
 bool is_non_empty(const std::string& value) {
-    return std::any_of(value.begin(), value.end(), [](unsigned char character) {
-        return !std::isspace(character);
-    });
+    for (const char character : value) {
+        if (!std::isspace(static_cast<unsigned char>(character))) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool is_valid_email(const std::string& email) {
