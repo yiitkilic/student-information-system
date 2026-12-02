@@ -17,7 +17,7 @@ This checklist separates verified repository work from actions that still requir
 - [x] No Docker Compose file.
 - [x] README.md, INSTALL.md, MANUAL.md, LICENSE, .gitignore, and .env.example.
 - [x] Main/develop/feature branch workflow and PR-based development.
-- [x] Nine merged PRs: #2 and #10–#17.
+- [x] Twelve merged PRs: #2 and #10–#20 (includes the final audit and branch-synchronization follow-ups).
 - [x] Eight assignment issues: #1 and #3–#9.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
 - [x] Main-branch CI run #85 passed build, CTest, ShellCheck, Docker smoke tests, and ZIP artifact upload.
