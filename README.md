@@ -34,7 +34,7 @@ The Docker smoke test starts the two-container system twice, checks the CLI CRUD
 3. Start the system with ./scripts/start.sh.
 4. Use ./sis --help to display CLI usage.
 
-See MANUAL.md for CRUD examples and container lifecycle operations.
+See [MANUAL.md](MANUAL.md) for CRUD examples and container lifecycle operations. The timed [live demo script and Q&A](docs/DEMO_SCRIPT.md) and the [release/submission checklist](docs/RELEASE_CHECKLIST.md) are also available.
 
 ## Build and test locally
 
