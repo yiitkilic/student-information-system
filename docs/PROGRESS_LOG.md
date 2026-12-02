@@ -21,16 +21,18 @@ This log records work that is present in the repository or verifiable in GitHub.
 - Merged PR #15 with the secret-safe Docker Hub publishing workflow.
 - Merged PR #16 to promote the release candidate from `develop` to `main`.
 - Merged PR #17 with the guarded GitHub v1.0 release workflow.
+- Merged PR #18 with the final audit and corrected release checklist.
+- Merged PR #19 to synchronize the release updates from `main` back into `develop`.
 - Verified three CTest executables: 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks (48 assertions total).
 - Verified the main-branch GitHub Actions run #85: C++ configure/build, CTest, ShellCheck, Docker lifecycle/CLI smoke tests, ZIP creation, and artifact upload all succeeded.
 - Prepared a handoff ZIP containing the project source, presentation slides, and Turkish speaking notes/Q&A.
 
-## GitHub activity audit — 2 December 2026
+## GitHub activity audit — 2 December 2026 (updated after PR #19 and PR #20)
 
-- Merged pull requests: #2 and #10 through #17 (9 merged PRs).
+- Merged pull requests: #2 and #10 through #20 (12 merged PRs), including the audit and branch-synchronization follow-ups.
 - Assignment issues created: #1 and #3 through #9 (8 issues).
 - PR review records: 13. All 13 are `COMMENTED` records authored by `yiitkilic`; they are self-review comments, not independent teammate reviews or approvals.
-- Main release-candidate commit: `0311145b479f0bba80aaddc2e64034efd4a4b41f`.
+- Release-candidate commit before the documentation audit: `0311145b479f0bba80aaddc2e64034efd4a4b41f`.
 - Main CI run #85: https://github.com/yiitkilic/student-information-system/actions/runs/46845709876
 - CI artifact ID: `15586606542`, uploaded 2 December 2026 and shown by GitHub as expiring 1 January 2027.
 - Repository evidence: https://github.com/yiitkilic/student-information-system
