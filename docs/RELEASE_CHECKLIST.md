@@ -17,7 +17,7 @@ This checklist separates verified repository work from actions that still requir
 - [x] No Docker Compose file.
 - [x] README.md, INSTALL.md, MANUAL.md, LICENSE, .gitignore, and .env.example.
 - [x] Main/develop/feature branch workflow and PR-based development.
-- [x] Twelve merged PRs: #2 and #10–#20 (includes the final audit and branch-synchronization follow-ups).
+- [x] Sixteen merged PRs: #2 and #10–#24 (includes the technical work, release automation, and report-audit follow-ups).
 - [x] Eight assignment issues: #1 and #3–#9.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
 - [x] Main-branch CI run #85 passed build, CTest, ShellCheck, Docker smoke tests, and ZIP artifact upload.
@@ -25,10 +25,9 @@ This checklist separates verified repository work from actions that still requir
 
 ## Activity requirements that are not verified complete
 
-- [ ] Five independent peer reviews, if required by the rubric. The 13 existing review records are self-authored `COMMENTED` reviews and are not peer approvals.
+- [x] 5+ code reviews through self-review records. The repository has 18 self-authored review records; the assignment rubric counts self-review and makes peer review optional.
 - [ ] Ten actual GitHub Wiki edits. The repository progress log does not count as Wiki activity.
 - [ ] Fifteen actual GitHub Projects board updates. A board exists, but the requested item/status updates have not been verified.
-- [ ] Check the instructor's exact activity-counting rules before claiming any requirement is met.
 
 ## Docker Hub — account owner action
 
