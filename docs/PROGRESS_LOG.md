@@ -27,18 +27,19 @@ This log records work that is present in the repository or verifiable in GitHub.
 - Merged PR #19 to synchronize the release updates from `main` back into `develop`.
 - Merged PR #20 to update final activity counts.
 - Merged PR #21 with the Week 1 activity report.
+- Merged PR #22 to correct the project timeline to 2026 and align all recorded dates with Europe/Istanbul.
 - Verified three CTest executables: 12 input-validation checks, 15 CLI-parser checks, and 21 PostgreSQL integration checks (48 assertions total).
 - Verified the main-branch GitHub Actions run #85: C++ configure/build, CTest, ShellCheck, Docker lifecycle/CLI smoke tests, ZIP creation, and artifact upload all succeeded.
 - Prepared a handoff ZIP containing the project source, presentation slides, and Turkish speaking notes/Q&A.
 
 ## GitHub activity audit — 2 December 2026 (updated after PR #19 and PR #20)
 
-- Merged pull requests: #2 and #10 through #21 (13 merged PRs), including the audit, branch-synchronization, and Week 1 report follow-ups.
+- Merged pull requests: #2 and #10 through #22 (14 merged PRs), including the audit, branch-synchronization, Week 1 report, and 2026 timeline correction.
 - Assignment issues created: #1 and #3 through #9 (8 issues).
 - PR review records include self-authored `COMMENTED` reviews by `yiitkilic`; they are self-review comments, not independent teammate reviews or approvals.
 - Release-candidate commit before the documentation audit: `0311145b479f0bba80aaddc2e64034efd4a4b41f`.
-- Main CI run #89: https://github.com/yiitkilic/student-information-system/actions/runs/46930813403
-- Week 1 report CI run #90: https://github.com/yiitkilic/student-information-system/actions/runs/46950907155
+- Main CI run #91: https://github.com/yiitkilic/student-information-system/actions/runs/46951209723
+- Week 1 report CI run #93: https://github.com/yiitkilic/student-information-system/actions/runs/46952180841
 - CI artifact ID: `15586606542`, uploaded 2 December 2026 and shown by GitHub as expiring 1 January 2027.
 - Repository evidence: https://github.com/yiitkilic/student-information-system
 
