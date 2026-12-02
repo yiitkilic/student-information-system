@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+APP_CONTAINER="${APP_CONTAINER:-sis-app}"
+if ! docker container inspect "${APP_CONTAINER}" >/dev/null 2>&1; then
+    echo "Application container is missing. Run ./scripts/start.sh first." >&2
+    exit 1
+fi
+if [[ "$(docker inspect --format '{{.State.Running}}' "${APP_CONTAINER}")" != true ]]; then
+    echo "Application container is not running. Run ./scripts/start.sh first." >&2
+    exit 1
+fi
+exec docker exec -it "${APP_CONTAINER}" /usr/local/bin/sis "$@"
