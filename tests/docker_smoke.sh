@@ -64,6 +64,30 @@ docker volume inspect "${DOCKER_VOLUME}" >/dev/null
 help_output="$(run_cli --help)"
 assert_contains "${help_output}" "Student Information System" "CLI help works in the app container"
 
+if invalid_id_output="$(run_cli add --id 0 --name Invalid --surname ID --dept CSE --email invalid.id@example.edu 2>&1)"; then
+    echo "FAILED: zero student ID was accepted" >&2
+    exit 1
+fi
+assert_contains "${invalid_id_output}" "positive integer" "CLI rejects a non-positive student ID"
+
+if invalid_email_output="$(run_cli add --id 290003 --name Invalid --surname Email --dept CSE --email not-an-email 2>&1)"; then
+    echo "FAILED: malformed email was accepted" >&2
+    exit 1
+fi
+assert_contains "${invalid_email_output}" "valid email" "CLI rejects a malformed email address"
+
+if missing_field_output="$(run_cli add --id 290004 --name Missing --dept CSE --email missing.surname@example.edu 2>&1)"; then
+    echo "FAILED: missing required surname was accepted" >&2
+    exit 1
+fi
+assert_contains "${missing_field_output}" "Missing or empty required option: --surname" "CLI rejects a missing required field"
+
+if duplicate_option_output="$(run_cli add --id 290005 --id 290006 --name Duplicate --surname Option --dept CSE --email duplicate.option@example.edu 2>&1)"; then
+    echo "FAILED: duplicated command-line option was accepted" >&2
+    exit 1
+fi
+assert_contains "${duplicate_option_output}" "duplicate option" "CLI rejects a duplicated command-line option"
+
 add_output="$(run_cli add --id 290001 --name Ada --surname Lovelace --dept CSE --email ada.ci@example.edu)"
 assert_contains "${add_output}" "Student added successfully" "CLI add works"
 
@@ -82,6 +106,9 @@ assert_contains "${duplicate_output}" "already exists" "duplicate ID is handled 
 
 second_output="$(run_cli add --id 290002 --name Grace --surname Hopper --dept CSE --email grace.ci@example.edu)"
 assert_contains "${second_output}" "Student added successfully" "second student can be inserted"
+
+duplicate_email_output="$(run_cli add --id 290003 --name Duplicate --surname Email --dept CSE --email grace.ci@example.edu)"
+assert_contains "${duplicate_email_output}" "already exists" "duplicate email on insert is handled safely"
 
 conflict_output="$(run_cli update --id 290001 --email grace.ci@example.edu)"
 assert_contains "${conflict_output}" "email is already in use" "duplicate email update is rejected"
