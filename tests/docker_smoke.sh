@@ -61,6 +61,11 @@ docker inspect "${APP_CONTAINER}" >/dev/null
 docker network inspect "${DOCKER_NETWORK}" >/dev/null
 docker volume inspect "${DOCKER_VOLUME}" >/dev/null
 
+db_networks="$(docker inspect --format '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}' "${DB_CONTAINER}")"
+app_networks="$(docker inspect --format '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}' "${APP_CONTAINER}")"
+assert_contains "${db_networks}" "${DOCKER_NETWORK}" "PostgreSQL container is attached to the project network"
+assert_contains "${app_networks}" "${DOCKER_NETWORK}" "Application container is attached to the project network"
+
 help_output="$(run_cli --help)"
 assert_contains "${help_output}" "Student Information System" "CLI help works in the app container"
 
