@@ -61,6 +61,9 @@ docker inspect "${APP_CONTAINER}" >/dev/null
 docker network inspect "${DOCKER_NETWORK}" >/dev/null
 docker volume inspect "${DOCKER_VOLUME}" >/dev/null
 
+db_mounts="$(docker inspect --format '{{range .Mounts}}{{println .Name .Destination}}{{end}}' "${DB_CONTAINER}")"
+assert_contains "${db_mounts}" "${DOCKER_VOLUME} /var/lib/postgresql" "PostgreSQL uses the named data volume"
+
 help_output="$(run_cli --help)"
 assert_contains "${help_output}" "Student Information System" "CLI help works in the app container"
 
