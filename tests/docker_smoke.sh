@@ -66,6 +66,9 @@ app_networks="$(docker inspect --format '{{range $name, $_ := .NetworkSettings.N
 assert_contains "${db_networks}" "${DOCKER_NETWORK}" "PostgreSQL container is attached to the project network"
 assert_contains "${app_networks}" "${DOCKER_NETWORK}" "Application container is attached to the project network"
 
+db_mounts="$(docker inspect --format '{{range .Mounts}}{{println .Name .Destination}}{{end}}' "${DB_CONTAINER}")"
+assert_contains "${db_mounts}" "${DOCKER_VOLUME} /var/lib/postgresql" "PostgreSQL uses the named data volume"
+
 help_output="$(run_cli --help)"
 assert_contains "${help_output}" "Student Information System" "CLI help works in the app container"
 
