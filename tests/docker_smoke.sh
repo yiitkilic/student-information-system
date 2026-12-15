@@ -140,6 +140,14 @@ if docker container inspect "${DB_CONTAINER}" >/dev/null 2>&1; then
     echo "FAILED: stop.sh did not remove the database container" >&2
     exit 1
 fi
+if docker container inspect "${APP_CONTAINER}" >/dev/null 2>&1; then
+    echo "FAILED: stop.sh did not remove the application container" >&2
+    exit 1
+fi
+if docker network inspect "${DOCKER_NETWORK}" >/dev/null 2>&1; then
+    echo "FAILED: stop.sh did not remove the project network" >&2
+    exit 1
+fi
 docker volume inspect "${DOCKER_VOLUME}" >/dev/null
 echo "PASS: stop.sh preserves the database volume"
 
