@@ -49,7 +49,7 @@ This log records work that is present in the repository or verifiable in GitHub.
 ## 11–17 December 2026 — Docker smoke-test verification
 
 - Merged PR #26 with small readability improvements to `src/main.cpp`, `src/validator.cpp`, and `src/database.cpp`.
-- Merged PR #28 to make the Docker smoke test check that both the PostgreSQL and application containers are attached to the configured private network. Its GitHub Actions run #100 passed.
+- Merged PR #28 to make the Docker smoke test check that both the PostgreSQL and application containers are attached to the configured private network. Its GitHub Actions run #101 passed.
 - PR #30 was closed without merging because its volume assertion overlapped with the already-merged network-test change. The check was reapplied on the updated `main` branch in PR #31.
 - Merged PR #31 to verify that the configured named volume is mounted into the PostgreSQL container at `/var/lib/postgresql`. GitHub Actions run #105 passed the full workflow.
 - Merged PR #33 to verify that `stop.sh` removes both containers and the project network while preserving the named database volume. Its pull-request CI run #107 passed the full workflow.
