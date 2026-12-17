@@ -72,7 +72,7 @@ This log records work that is present in the repository or verifiable in GitHub.
 - The release workflow pulled both image tags without a Docker Hub login and created the `v1.0` tag and public release: https://github.com/yiitkilic/student-information-system/releases/tag/v1.0
 - The student ran the project locally in WSL/Docker Desktop. Startup, CLI help, and a manual add/list/update/delete cycle succeeded.
 - The student's local `bash tests/docker_smoke.sh` run ended with `All Docker lifecycle and CLI smoke checks passed.` It verified data persistence after stop/start and that reset.sh removed the temporary named volume.
-- Main-branch CI run #110 was successful: https://github.com/yiitkilic/student-information-system/actions/runs/50167995151
+- Main-branch CI run #115 was successful on 18 December 2026 (Europe/Istanbul) for commit `5424e0b19b69d589d8615f20b17104efae54b343`: https://github.com/yiitkilic/student-information-system/actions/runs/50180219936
 
 ## Remaining items — not marked complete
 
