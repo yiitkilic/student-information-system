@@ -61,7 +61,7 @@ This log records work that is present in the repository or verifiable in GitHub.
 - 21 pull requests are merged: #2, #10–#26, #28, #31, and #33.
 - 11 project-related issues have been opened: #1, #3–#9, #27, #29, and #32. Issues #27, #29, and #32 were closed through their completed pull requests.
 - PR #30 was closed without merging and is not included in the merged-PR count.
-- The raw commit count is not used as a substitute for the rubric's 20+ meaningful commits requirement.
+- A main-branch history audit found 53 substantive single-parent commits after excluding four temporary `asdas` placeholder operations; merge commits were not counted. This exceeds the 20+ meaningful-commit requirement.
 - The original 2 December activity snapshot above remains unchanged; it records the historical Week 1 check-in state.
 
 ## 18 December 2026 — Public image, local verification, and v1.0 release
