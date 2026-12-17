@@ -44,6 +44,26 @@ This log records work that is present in the repository or verifiable in GitHub.
 - CI artifact ID: `15586606542`, uploaded 2 December 2026 and shown by GitHub as expiring 1 January 2027.
 - Repository evidence: https://github.com/yiitkilic/student-information-system
 
+
+
+## 11–17 December 2026 — Docker smoke-test verification
+
+- Merged PR #26 with small readability improvements to `src/main.cpp`, `src/validator.cpp`, and `src/database.cpp`.
+- Merged PR #28 to make the Docker smoke test check that both the PostgreSQL and application containers are attached to the configured private network. Its GitHub Actions run #101 passed.
+- PR #30 was closed without merging because its volume assertion overlapped with the already-merged network-test change. The check was reapplied on the updated `main` branch in PR #31.
+- Merged PR #31 to verify that the configured named volume is mounted into the PostgreSQL container at `/var/lib/postgresql`. GitHub Actions run #105 passed the full workflow.
+- Merged PR #33 to verify that `stop.sh` removes both containers and the project network while preserving the named database volume. Its pull-request CI run #107 passed the full workflow.
+- The merge-triggered `main` CI run #108 is still in progress at the time of this entry; it is not recorded as a pass.
+- These changes add explicit checks for the Week 2 network, volume, and stop-container lifecycle requirements without changing the CRUD implementation.
+
+## Activity snapshot — 17 December 2026
+
+- 21 pull requests are merged: #2, #10–#26, #28, #31, and #33.
+- 11 project-related issues have been opened: #1, #3–#9, #27, #29, and #32. Issues #27, #29, and #32 were closed through their completed pull requests.
+- PR #30 was closed without merging and is not included in the merged-PR count.
+- The raw commit count is not used as a substitute for the rubric's 20+ meaningful commits requirement.
+- The original 2 December activity snapshot above remains unchanged; it records the historical Week 1 check-in state.
+
 ## Outstanding items — do not mark these complete yet
 
 - **Docker Hub:** The public `sis-project-app` image has not been verified. The account owner must create/use the public repository, configure the two Actions secrets, run the publish workflow, and verify unauthenticated pulls.

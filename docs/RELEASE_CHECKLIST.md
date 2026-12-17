@@ -15,17 +15,20 @@ This checklist separates verified repository work from actions that still requir
 - [x] PostgreSQL and application containers, private bridge network, and named volume.
 - [x] Bash scripts for start, stop, reset, status, and publishing.
 - [x] No Docker Compose file.
+- [x] Docker smoke test checks that both containers use the configured private network.
+- [x] Docker smoke test checks that PostgreSQL uses the configured named volume at `/var/lib/postgresql`.
+- [x] Docker smoke test checks that `stop.sh` removes both containers and the project network while preserving the database volume.
 - [x] README.md, INSTALL.md, MANUAL.md, LICENSE, .gitignore, and .env.example.
 - [x] Main/develop/feature branch workflow and PR-based development.
-- [x] Sixteen merged PRs: #2 and #10–#24 (includes the technical work, release automation, and report-audit follow-ups).
-- [x] Eight assignment issues: #1 and #3–#9.
+- [x] Twenty-one merged PRs: #2, #10–#26, #28, #31, and #33.
+- [x] Eleven project-related issues opened: #1, #3–#9, #27, #29, and #32.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
-- [x] Main-branch CI run #85 passed build, CTest, ShellCheck, Docker smoke tests, and ZIP artifact upload.
+- [x] Pull-request CI run #107 passed build, CTest, ShellCheck, Docker lifecycle/CLI smoke tests, ZIP creation, and artifact upload for PR #33. Main-branch run #108 was still in progress at the 17 December update.
 - [x] Handoff archive prepared with source, slides, and speaking notes/Q&A.
 
 ## Activity requirements that are not verified complete
 
-- [x] 5+ code reviews through self-review records. The repository has 18 self-authored review records; the assignment rubric counts self-review and makes peer review optional.
+- [x] 5+ code reviews through self-review records. The 2 December snapshot recorded 19 self-authored review records. Six additional self-review records have since been submitted on PRs #28, #30, #31, and #33 (25 total); the assignment rubric counts self-review and makes peer review optional.
 - [ ] Ten actual GitHub Wiki edits. The repository progress log does not count as Wiki activity.
 - [ ] Fifteen actual GitHub Projects board updates. A board exists, but the requested item/status updates have not been verified.
 
