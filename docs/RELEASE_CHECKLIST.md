@@ -25,10 +25,10 @@ This checklist separates verified repository work from actions that still requir
 - [x] Eleven project-related issues opened: #1, #3–#9, #27, #29, and #32.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
 - [x] Latest main-branch CI run #115 completed successfully on 18 December 2026 (Europe/Istanbul), for the current main commit at the time of verification: [run #115](https://github.com/yiitkilic/student-information-system/actions/runs/50180219936).
-- [x] Docker Hub publication workflow run #111 completed successfully on 17 December 2026 and pushed `v1.0` and `latest` tags.
-- [x] GitHub v1.0 release workflow run #112 completed successfully; it pulled both public Docker Hub tags without a Docker Hub login and created the `v1.0` release.
+- [x] Docker Hub publication workflow [completed successfully on 18 December 2026 (Europe/Istanbul)](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) and pushed `v1.0` and `latest` tags.
+- [x] GitHub v1.0 release workflow [completed successfully on 18 December 2026 (Europe/Istanbul)](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239); it pulled both public Docker Hub tags without a Docker Hub login and created the `v1.0` release.
 - [x] Student's WSL/Docker Desktop Docker lifecycle smoke test completed successfully on 18 December 2026. Output ended with `All Docker lifecycle and CLI smoke checks passed.`
-- [x] Handoff archive prepared with source, slides, and speaking notes/Q&A.
+- [ ] Final handoff ZIP reviewed after the latest documentation edits. The repository packaging script includes committed files only; add the presentation under a tracked `presentation/` directory before creating the ZIP if the slides must be part of the Blackboard archive.
 
 ## Activity requirements that are not verified complete
 
@@ -40,8 +40,8 @@ This checklist separates verified repository work from actions that still requir
 
 - [x] Public `sis-project-app` repository created.
 - [x] `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository Actions secrets configured. The token remains private and is not committed.
-- [x] Publish workflow run #111 successfully pushed `v1.0` and `latest` tags.
-- [x] Release workflow run #112 successfully pulled both tags without logging in, verifying public access.
+- [x] The Docker Hub publication workflow successfully pushed `v1.0` and `latest` tags: [workflow run](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219).
+- [x] The release workflow successfully pulled both tags without logging in, verifying public access: [workflow run](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239).
 - [x] README.md contains the public Docker Hub repository link and exact `yiitkilic/sis-project-app` pull commands.
 
 ## Local WSL / Docker Desktop verification — completed 18 December 2026
@@ -58,7 +58,7 @@ GitHub Actions also ran ShellCheck and the Docker lifecycle smoke test successfu
 
 ## Final GitHub release — completed
 
-- [x] Docker Hub public image tags verified by workflow run #112.
+- [x] Docker Hub public image tags verified by the [GitHub v1.0 release workflow](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239).
 - [x] Local WSL/Docker smoke test passed before release confirmation.
 - [x] Git tag `v1.0` created and [GitHub release published](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0).
 
