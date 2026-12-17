@@ -20,6 +20,7 @@ This checklist separates verified repository work from actions that still requir
 - [x] Docker smoke test checks that `stop.sh` removes both containers and the project network while preserving the database volume.
 - [x] README.md, INSTALL.md, MANUAL.md, LICENSE, .gitignore, and .env.example.
 - [x] Main/develop/feature branch workflow and PR-based development.
+- [x] 20+ meaningful commits: the main history contains 53 substantive single-parent commits after excluding four temporary `asdas` placeholder operations; merge commits were excluded from the count.
 - [x] Twenty-one merged PRs: #2, #10–#26, #28, #31, and #33.
 - [x] Eleven project-related issues opened: #1, #3–#9, #27, #29, and #32.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
