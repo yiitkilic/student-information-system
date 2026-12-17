@@ -64,13 +64,21 @@ This log records work that is present in the repository or verifiable in GitHub.
 - The raw commit count is not used as a substitute for the rubric's 20+ meaningful commits requirement.
 - The original 2 December activity snapshot above remains unchanged; it records the historical Week 1 check-in state.
 
-## Outstanding items — do not mark these complete yet
+## 18 December 2026 — Public image, local verification, and v1.0 release
 
-- **Docker Hub:** The public `sis-project-app` image has not been verified. The account owner must create/use the public repository, configure the two Actions secrets, run the publish workflow, and verify unauthenticated pulls.
-- **Local verification:** The final installation and Docker smoke test has not been run on the student's own WSL/Docker Desktop machine. A green CI Docker test is not a substitute for this.
-- **GitHub Wiki:** The actual Wiki requirement is not complete. A repository progress file is not a Wiki edit.
-- **GitHub Projects:** The actual Project board update target is not complete. The board exists, but 15 authentic status/item updates have not been verified.
-- **Release:** The guarded `v1.0` workflow is merged, but the Git tag and GitHub release have deliberately not been created. The workflow requires public Docker Hub tags and explicit confirmation of the local WSL/Docker smoke test.
+- GitHub Actions Docker Hub publication run #111 completed successfully: https://github.com/yiitkilic/student-information-system/actions/runs/50176259219
+- The publication job validated the required Actions secrets, logged in to Docker Hub, and pushed both `sis-project-app:v1.0` and `sis-project-app:latest` under the namespace configured in `DOCKERHUB_USERNAME`.
+- GitHub Actions v1.0 release run #112 completed successfully: https://github.com/yiitkilic/student-information-system/actions/runs/50178515239
+- The release workflow pulled both image tags without a Docker Hub login and created the `v1.0` tag and public release: https://github.com/yiitkilic/student-information-system/releases/tag/v1.0
+- The student ran the project locally in WSL/Docker Desktop. Startup, CLI help, and a manual add/list/update/delete cycle succeeded.
+- The student's local `bash tests/docker_smoke.sh` run ended with `All Docker lifecycle and CLI smoke checks passed.` It verified data persistence after stop/start and that reset.sh removed the temporary named volume.
+- Main-branch CI run #110 was successful: https://github.com/yiitkilic/student-information-system/actions/runs/50167995151
+
+## Remaining items — not marked complete
+
+- **GitHub Wiki:** Ten actual Wiki page edits have not been completed. Repository documentation is not a substitute for Wiki edits.
+- **GitHub Projects:** Fifteen actual Project Board item/status updates have not been verified or completed.
+- **Docker Hub namespace in README:** Both image tags are public and verified, but the account namespace is masked in the Actions logs. Insert the exact namespace from the Docker Hub repository page into the README pull commands and repository link.
 - **Submission:** The Blackboard upload has not been performed.
-- **Course schedule:** The instructor's date correction is applied throughout this repository: the Blackboard deadline is 18 December 2026 and the presentation window is 22–29 December 2026. The Week 1 report/check-in is dated 2 December 2026.
+- **Course schedule:** The corrected 2026 schedule lists 18 December 2026 for Blackboard submission and 22–29 December 2026 for presentations. The Week 1 report/check-in is dated 2 December 2026.
 
