@@ -75,7 +75,18 @@ By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written 
 
 ## Docker Hub
 
-The public image is not published yet. Create a public Docker Hub repository named `sis-project-app`, then add repository Actions secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with write permission). Run `Publish Docker Hub Image` manually with tag `v1.0`; it publishes both `<dockerhub-username>/sis-project-app:v1.0` and `latest`. After confirming the public image can be pulled and completing the local WSL/Docker smoke test, run `Create GitHub v1.0 Release` from the `main` branch in Actions. That workflow checks both public Docker Hub tags, requires an explicit confirmation of the local test, then creates the `v1.0` Git tag and GitHub release at the current `main` commit. The real public image URL should replace this note only after an unauthenticated pull is verified. The alternative local route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
+The public application image has been published successfully. GitHub Actions workflow run [#111 — Publish Docker Hub Image](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) built and pushed both `v1.0` and `latest` tags to the public `sis-project-app` repository using the namespace stored in the `DOCKERHUB_USERNAME` Actions secret.
+
+Pull the image after replacing `<dockerhub-username>` with the namespace shown on the Docker Hub repository page:
+
+```bash
+docker pull <dockerhub-username>/sis-project-app:v1.0
+docker pull <dockerhub-username>/sis-project-app:latest
+```
+
+The guarded [GitHub v1.0 Release workflow run #112](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) completed successfully. It verified that both public tags could be pulled without a Docker Hub login, then created the `v1.0` Git tag and [GitHub release](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0). The Docker Hub namespace is intentionally not guessed here because GitHub masks the account secret in workflow logs; replace the placeholder above with the exact namespace from the account before treating this README link as final.
+
+The alternative local publishing route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
 
 ## Security
 
