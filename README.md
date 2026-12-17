@@ -75,7 +75,7 @@ By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written 
 
 ## Docker Hub
 
-The public application image has been published successfully. GitHub Actions workflow run [#111 — Publish Docker Hub Image](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) built and pushed both `v1.0` and `latest` tags to the public `sis-project-app` repository using the namespace stored in the `DOCKERHUB_USERNAME` Actions secret.
+The public application image has been published successfully. The [Docker Hub publication workflow run](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) completed successfully on 18 December 2026 (Europe/Istanbul), building and pushing both `v1.0` and `latest` tags to the public `sis-project-app` repository using the namespace stored in the `DOCKERHUB_USERNAME` Actions secret.
 
 Pull the publicly published image directly:
 
@@ -84,7 +84,7 @@ docker pull yiitkilic/sis-project-app:v1.0
 docker pull yiitkilic/sis-project-app:latest
 ```
 
-The guarded [GitHub v1.0 Release workflow run #112](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) completed successfully. It verified that both public tags could be pulled without a Docker Hub login, then created the `v1.0` Git tag and [GitHub release](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0). The public Docker Hub repository is [yiitkilic/sis-project-app](https://hub.docker.com/r/yiitkilic/sis-project-app).
+The guarded [GitHub v1.0 release workflow](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) completed successfully on 18 December 2026 (Europe/Istanbul). It verified that both public tags could be pulled without a Docker Hub login, then created the `v1.0` Git tag and [GitHub release](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0). The public Docker Hub repository is [yiitkilic/sis-project-app](https://hub.docker.com/r/yiitkilic/sis-project-app).
 
 The alternative local publishing route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
 
