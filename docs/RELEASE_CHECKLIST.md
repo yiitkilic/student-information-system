@@ -23,7 +23,7 @@ This checklist separates verified repository work from actions that still requir
 - [x] Twenty-one merged PRs: #2, #10–#26, #28, #31, and #33.
 - [x] Eleven project-related issues opened: #1, #3–#9, #27, #29, and #32.
 - [x] Guarded Docker Hub publication and GitHub release workflows merged.
-- [x] Main-branch CI run #110 completed successfully on 17 December 2026.
+- [x] Latest main-branch CI run #115 completed successfully on 18 December 2026 (Europe/Istanbul), for the current main commit at the time of verification: [run #115](https://github.com/yiitkilic/student-information-system/actions/runs/50180219936).
 - [x] Docker Hub publication workflow run #111 completed successfully on 17 December 2026 and pushed `v1.0` and `latest` tags.
 - [x] GitHub v1.0 release workflow run #112 completed successfully; it pulled both public Docker Hub tags without a Docker Hub login and created the `v1.0` release.
 - [x] Student's WSL/Docker Desktop Docker lifecycle smoke test completed successfully on 18 December 2026. Output ended with `All Docker lifecycle and CLI smoke checks passed.`
