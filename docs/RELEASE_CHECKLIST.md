@@ -41,7 +41,7 @@ This checklist separates verified repository work from actions that still requir
 - [x] `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository Actions secrets configured. The token remains private and is not committed.
 - [x] Publish workflow run #111 successfully pushed `v1.0` and `latest` tags.
 - [x] Release workflow run #112 successfully pulled both tags without logging in, verifying public access.
-- [ ] Replace the Docker Hub namespace placeholder in README.md with the exact public namespace. The workflow masks the username, so the account owner must copy it from the Docker Hub repository page.
+- [x] README.md contains the public Docker Hub repository link and exact `yiitkilic/sis-project-app` pull commands.
 
 ## Local WSL / Docker Desktop verification — completed 18 December 2026
 

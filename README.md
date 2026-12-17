@@ -77,14 +77,14 @@ By default, the archive is named `230304029 - YIGIT - KILIC.zip` and is written 
 
 The public application image has been published successfully. GitHub Actions workflow run [#111 — Publish Docker Hub Image](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) built and pushed both `v1.0` and `latest` tags to the public `sis-project-app` repository using the namespace stored in the `DOCKERHUB_USERNAME` Actions secret.
 
-Pull the image after replacing `<dockerhub-username>` with the namespace shown on the Docker Hub repository page:
+Pull the publicly published image directly:
 
 ```bash
-docker pull <dockerhub-username>/sis-project-app:v1.0
-docker pull <dockerhub-username>/sis-project-app:latest
+docker pull yiitkilic/sis-project-app:v1.0
+docker pull yiitkilic/sis-project-app:latest
 ```
 
-The guarded [GitHub v1.0 Release workflow run #112](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) completed successfully. It verified that both public tags could be pulled without a Docker Hub login, then created the `v1.0` Git tag and [GitHub release](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0). The Docker Hub namespace is intentionally not guessed here because GitHub masks the account secret in workflow logs; replace the placeholder above with the exact namespace from the account before treating this README link as final.
+The guarded [GitHub v1.0 Release workflow run #112](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) completed successfully. It verified that both public tags could be pulled without a Docker Hub login, then created the `v1.0` Git tag and [GitHub release](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0). The public Docker Hub repository is [yiitkilic/sis-project-app](https://hub.docker.com/r/yiitkilic/sis-project-app).
 
 The alternative local publishing route is to configure `DOCKERHUB_IMAGE` in `.env`, run `docker login`, and execute `./scripts/push.sh`.
 

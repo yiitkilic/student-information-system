@@ -78,7 +78,7 @@ This log records work that is present in the repository or verifiable in GitHub.
 
 - **GitHub Wiki:** Ten actual Wiki page edits have not been completed. Repository documentation is not a substitute for Wiki edits.
 - **GitHub Projects:** Fifteen actual Project Board item/status updates have not been verified or completed.
-- **Docker Hub namespace in README:** Both image tags are public and verified, but the account namespace is masked in the Actions logs. Insert the exact namespace from the Docker Hub repository page into the README pull commands and repository link.
+- **Docker Hub namespace in README:** Completed 18 December 2026. README now links to `https://hub.docker.com/r/yiitkilic/sis-project-app` and uses the exact `yiitkilic/sis-project-app:v1.0` and `latest` pull commands.
 - **Submission:** The Blackboard upload has not been performed.
 - **Course schedule:** The corrected 2026 schedule lists 18 December 2026 for Blackboard submission and 22–29 December 2026 for presentations. The Week 1 report/check-in is dated 2 December 2026.
 
