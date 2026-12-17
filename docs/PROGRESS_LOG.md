@@ -61,18 +61,18 @@ This log records work that is present in the repository or verifiable in GitHub.
 - 21 pull requests are merged: #2, #10–#26, #28, #31, and #33.
 - 11 project-related issues have been opened: #1, #3–#9, #27, #29, and #32. Issues #27, #29, and #32 were closed through their completed pull requests.
 - PR #30 was closed without merging and is not included in the merged-PR count.
-- The raw commit count is not used as a substitute for the rubric's 20+ meaningful commits requirement.
+- A main-branch history audit found 53 substantive single-parent commits after excluding four temporary `asdas` placeholder operations; merge commits were not counted. This exceeds the 20+ meaningful-commit requirement.
 - The original 2 December activity snapshot above remains unchanged; it records the historical Week 1 check-in state.
 
 ## 18 December 2026 — Public image, local verification, and v1.0 release
 
-- GitHub Actions Docker Hub publication run #111 completed successfully: https://github.com/yiitkilic/student-information-system/actions/runs/50176259219
-- The publication job validated the required Actions secrets, logged in to Docker Hub, and pushed both `sis-project-app:v1.0` and `sis-project-app:latest` under the namespace configured in `DOCKERHUB_USERNAME`.
-- GitHub Actions v1.0 release run #112 completed successfully: https://github.com/yiitkilic/student-information-system/actions/runs/50178515239
-- The release workflow pulled both image tags without a Docker Hub login and created the `v1.0` tag and public release: https://github.com/yiitkilic/student-information-system/releases/tag/v1.0
+- The Docker Hub publication workflow [completed successfully](https://github.com/yiitkilic/student-information-system/actions/runs/50176259219) on 18 December 2026 (Europe/Istanbul) and pushed `sis-project-app:v1.0` and `sis-project-app:latest`.
+- Docker Hub credentials were supplied through repository Actions secrets; no token was committed to the source repository.
+- The GitHub v1.0 release workflow [completed successfully](https://github.com/yiitkilic/student-information-system/actions/runs/50178515239) on 18 December 2026 (Europe/Istanbul), verified both public Docker Hub tags without login, and created the `v1.0` Git tag and release.
+- Public release: [Student Information System v1.0](https://github.com/yiitkilic/student-information-system/releases/tag/v1.0).
 - The student ran the project locally in WSL/Docker Desktop. Startup, CLI help, and a manual add/list/update/delete cycle succeeded.
 - The student's local `bash tests/docker_smoke.sh` run ended with `All Docker lifecycle and CLI smoke checks passed.` It verified data persistence after stop/start and that reset.sh removed the temporary named volume.
-- Main-branch CI run #110 was successful: https://github.com/yiitkilic/student-information-system/actions/runs/50167995151
+- Main-branch CI run #115 was successful on 18 December 2026 (Europe/Istanbul) for commit `5424e0b19b69d589d8615f20b17104efae54b343`: https://github.com/yiitkilic/student-information-system/actions/runs/50180219936
 
 ## Remaining items — not marked complete
 
